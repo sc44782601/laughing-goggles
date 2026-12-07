@@ -79,6 +79,17 @@
 </section>
 <!-- Outcome 1 -->
 <section id="outcome1" class="outcome-section">
+<style>
+  .ai-history { max-width: 900px; line-height: 1.7; }
+  .ai-history .topic { margin-top: 35px; }
+  .ai-history h3 { font-family: "Playfair Display", serif; font-size: 1.6rem; color: var(--dark-green); }
+  .ai-history p { margin-top: 14px; }
+  .ai-history a { color: #b9788d; }
+  .ai-history a:hover { color: var(--dark-green); }
+  .ai-history .spotlight { background: var(--white); padding: 28px 30px; border-radius: 20px; border-left: 6px solid var(--pastel-green); box-shadow: 0 12px 35px rgba(80, 70, 70, 0.06); }
+  .ai-history .references ul { list-style: none; }
+  .ai-history .references li { margin-top: 12px; overflow-wrap: anywhere; }
+</style>
   <div class="section-number">AI History</div>
 
   <h2>
@@ -86,13 +97,68 @@
     relate them to modern AI systems.
   </h2>
 
-  <p class="evidence">John McCarthy, Marvin Minsky, Claude Shannon, and others met at Dartmouth for a summer project, and McCarthy coined the term "artificial intelligence" in the proposal. They were insanely optimistic during this era, as Minsky predicted in 1970 that within three to eight years there would be a machine with the general intelligence of an average person (DataCamp, 2025). That confident timeline shaped funding decisions and public expectations, setting the field up for disappointment. Today, symbolic reasoning still appears, even in search and adversarial search. 
-ELIZA was a simple pattern-matching chatbot that imitated a therapist, but some users treated it as if it truly understood them. Joseph Weizenbaum built ELIZA at MIT and was shocked by how quickly people attributed understanding to it. According to accounts of the project, even his own secretary, who knew it was a program, asked for privacy to talk with it. This tendency became known as the "ELIZA effect," and Weizenbaum later became a critic of AI, worried about people forming deep attachments to systems run by corporations. Modern language models produce far more fluent and empathetic-sounding text than ELIZA, which makes the effect stronger. People now use chatbots for emotional support, even though these systems lack feelings or understanding in the human sense. The First AI Winter: Rule-based systems could not scale to real-world problems, and computing power was too limited. The 1973 Lighthill Report concluded that AI had failed to deliver on its promises, and funding collapsed. Lighthill's report to the British Science Research Council pointed to the "combinatorial explosion," where the number of possibilities to examine grows exponentially as problems get bigger, and it influenced DARPA's decision to cut AI support in 1974. Labs closed, and researchers moved into other fields, so they had to rebuild much of that institutional knowledge later. Marvin Minsky and Seymour Papert's 1969 book Perceptrons, which exposed limits of single-layer neural networks, had also paused that line of research. 
-AI later recovered from overpromising and failing by narrowing its goals. MYCIN diagnosed bacterial infections, and XCON configured computer orders for Digital Equipment Corporation. Reportedly 58% of Fortune 500 companies were using or building expert systems by the late 1980s. They later proved brittle and expensive to maintain, and the specialized LISP machine market collapsed. Building one expert system could take years of interviewing specialists and translating their knowledge into rules, and as knowledge bases grew, the rules interacted in unpredictable ways that made debugging hard. The expert systems market collapsed in 1987, partly because specialized hardware cost far more than ordinary computers that were catching up. Expert systems showed that hand-coding knowledge does not scale, which is the core motivation for machine learning. This also shows up in modern applied AI as narrow, domain-specific systems like medical decision support and configuration tools are still valuable, but work best when their limits are understood.
-In the 1990s, researchers shifted to statistical methods that learn patterns from data. Deep Blue beat Garry Kasparov in 1997, a goal pursued since Samuel's checkers program in the 1950s. Internet-scale data and GPUs then supplied the missing components, and in 2012 AlexNet won the ImageNet competition by a wide margin.
-AlexNet, by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton, reached a top-5 error rate of 15.3% versus 26.2% for the runner-up, nearly halving the error. It was trained for roughly five to six days on just two Nvidia GTX 580 GPUs with 3 GB of memory each. Its design also helped popularize now-standard techniques such as ReLU activations, dropout, and data augmentation. Many writers take the lesson that when labeled data and compute are abundant, a general-purpose learner can beat hand-engineered features.
-AI BOOM: In 2017, researchers introduced a neural network design that weighs the relevance of every word in a passage at once. This became the foundation of large language models, and ChatGPT's public launch in November 2022 reached an estimated 100 million users in about two months. The design is the Transformer, from the paper "Attention Is All You Need" by eight researchers at Google. Before this, most language models were recurrent networks that read text one word at a time and struggled to connect general ideas. The Transformer processes all tokens in parallel, which suits GPUs and makes much larger models practical. GPT-style models are decoder-only Transformers trained to predict the next token, and the paper has since become one of the most cited of the century.
-</p>
+  <div class="ai-history">
+<div class="topic">
+<h3>The Dartmouth Project</h3>
+<p>In 1956, John McCarthy, Marvin Minsky, Claude Shannon, and others met at Dartmouth for a summer project, and McCarthy coined the term “artificial intelligence” in the proposal (<a href="#coursera">Coursera Staff, 2026</a>). They were insanely optimistic during this era, as Minsky predicted in 1970 that within three to eight years there would be a machine with the general intelligence of an average person (<a href="#chugani">Chugani, 2025</a>). This overconfidence was a setup for disappointment.</p>
+<p>Researchers of this era largely focused on symbolic reasoning (<a href="#chugani">Chugani, 2025</a>), which represents problems using symbols and rules (if this, then that).</p>
+</div>
+
+<div class="topic spotlight">
+<h3>ELIZA and the “ELIZA Effect” (1966)</h3>
+<p>ELIZA was a simple pattern-matching chatbot that imitated a therapist, but some users treated it as if it truly understood them (<a href="#coursera">Coursera Staff, 2026</a>). Joseph Weizenbaum built ELIZA at MIT and was shocked by how quickly people attributed understanding to it (<a href="#coursera">Coursera Staff, 2026</a>). According to accounts of the project, even his own secretary, who knew it was a program, asked for privacy to talk with it.</p>
+<p>This tendency became known as the “ELIZA Effect,” and Weizenbaum later became a critic of AI, worried about people forming deep attachments to systems run by corporations. Modern language models produce far more fluent and empathetic-sounding text than ELIZA, which makes the effect stronger. People now use chatbots for emotional support, even though these systems lack feelings or understanding in the human sense.</p>
+</div>
+
+<div class="topic spotlight">
+<h3>Shakey the Robot</h3>
+<p>Developed at the Stanford Research Institute from 1966 to 1972 (<a href="#coursera">Coursera Staff, 2026</a>) with DARPA funding, Shakey was the first mobile robot that could reason about its own actions. It used cameras and sensors to perceive its surroundings (<a href="#coursera">Coursera Staff, 2026</a>), planned the steps needed to complete a task, and then moved through rooms and pushed objects to carry it out.</p>
+<p>However, Shakey was slow and worked only in carefully controlled environments, showing how difficult it was to apply symbolic reasoning to the real world.</p>
+</div>
+
+<div class="topic">
+<h3>The First AI Winter</h3>
+<p>Rule-based systems could not scale to real-world problems, and computing power was too limited. The 1973 Lighthill Report concluded that AI had failed to deliver on its promises of major breakthroughs, and British funding collapsed. Lighthill’s report to the British Science Research Council pointed to the “combinatorial explosion,” where the number of possibilities to examine grows exponentially as problems get bigger. Around the same time, DARPA also cut AI support in 1974 (<a href="#chugani">Chugani, 2025</a>).</p>
+</div>
+
+<div class="topic">
+<h3>Expert Systems</h3>
+<p>AI later recovered from overpromising and failing by narrowing its goals. MYCIN diagnosed bacterial infections, and XCON configured computer orders for Digital Equipment Corporation. Reportedly, two-thirds of Fortune 500 companies were using or building expert systems by the late 1980s (<a href="#storyofai">Storyofai.net, 2026</a>).</p>
+</div>
+
+<div class="topic">
+<h3>The Second AI Winter</h3>
+<p>Expert systems later proved brittle and expensive to maintain, and the specialized LISP machine market collapsed. Building one expert system could take years of interviewing specialists and translating their knowledge into rules, and as knowledge bases grew, the rules interacted unpredictably, making debugging hard. The expert systems market collapsed in 1987, partly because specialized hardware cost far more than ordinary computers that were catching up (<a href="#chugani">Chugani, 2025</a>).</p>
+<p>Expert systems showed that hand-coding knowledge does not scale (<a href="#storyofai">Storyofai.net, 2026</a>), which is the core motivation for machine learning. This also shows up in modern applied AI, as narrow, domain-specific systems like medical decision support and configuration tools are still valuable, but work best when their limits are understood.</p>
+</div>
+
+<div class="topic spotlight">
+<h3>Kismet the Social Robot</h3>
+<p>In the late 1990s, Cynthia Breazeal developed Kismet at MIT to study social interaction between humans and robots (<a href="#coursera">Coursera Staff, 2026</a>). Kismet was a robotic head that used cameras and microphones to pick up cues such as movement and tone of voice (<a href="#coursera">Coursera Staff, 2026</a>). It responded by moving its eyes, eyebrows, lips, and ears to create expressions such as happiness, surprise, and sadness.</p>
+<p>Although Kismet did not understand words or feel emotions, people could interact with it in a surprisingly natural way. Like ELIZA, it showed how easily humans respond socially to machines.</p>
+</div>
+
+<div class="topic">
+<h3>Statistical Methods and Deep Learning</h3>
+<p>In the 1990s, researchers shifted to statistical methods that learn patterns from data. Deep Blue beat Garry Kasparov in 1997 (<a href="#coursera">Coursera Staff, 2026</a>), a goal pursued since Samuel’s checkers program in the 1950s. Internet-scale data and GPUs then supplied the missing components, and in 2012 AlexNet won the ImageNet competition by a wide margin.</p>
+<p>AlexNet, by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton, reached a top-5 error rate of 15.3% versus 26.2% for the runner-up, nearly halving the error. It was trained for roughly five to six days on just two Nvidia GTX 580 GPUs with 3 GB of memory each. Its design also helped popularize now-standard techniques such as ReLU activations, dropout, and data augmentation. Many writers take the lesson that when labeled data and compute are abundant, a general-purpose learner can beat hand-engineered features.</p>
+</div>
+
+<div class="topic">
+<h3>The AI Boom</h3>
+<p>In 2017, researchers introduced a neural network design that weighs the relevance of every word in a passage at once. This became the foundation of large language models, and ChatGPT’s public launch in November 2022 reached an estimated 100 million users in about two months.</p>
+<p>The design is the Transformer, from the paper “Attention Is All You Need” by eight researchers at Google. Before this, most language models were recurrent networks that read text one word at a time and struggled to connect words that were far apart. The Transformer processes all tokens in parallel, which suits GPUs and makes much larger models practical. GPT-style models are decoder-only Transformers trained to predict the next token, and the paper has since become one of the most cited of the century.</p>
+</div>
+
+<div class="topic references">
+<h3>References</h3>
+<ul>
+<li id="chugani">Chugani, V. (2025, November 3). <em>AI winter: Understanding the cycles of AI development</em>. DataCamp. <a href="https://www.datacamp.com/blog/ai-winter">https://www.datacamp.com/blog/ai-winter</a></li>
+<li id="coursera">Coursera Staff. (2026, November 18). <em>The history of AI: A timeline of artificial intelligence</em>. Coursera. <a href="https://www.coursera.org/articles/history-of-ai">https://www.coursera.org/articles/history-of-ai</a></li>
+<li id="storyofai">Storyofai.net. (2026, June 21). <em>Expert systems: When AI became a business (1980s)</em>. <a href="https://storyofai.net/en/article/expert-systems-1980s/">https://storyofai.net/en/article/expert-systems-1980s/</a></li>
+</ul>
+</div>
+  </div>
 </section>
 
 
