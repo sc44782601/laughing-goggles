@@ -164,6 +164,21 @@
 
 <!-- Outcome 2 -->
 <section id="outcome2" class="outcome-section green-section">
+<style>
+  .ethics { max-width: 900px; line-height: 1.7; }
+  .ethics .topic { margin-top: 35px; }
+  .ethics h3, .ethics h4 { font-family: "Playfair Display", serif; color: var(--dark-green); }
+  .ethics h3 { font-size: 1.6rem; }
+  .ethics h4 { font-size: 1.25rem; margin-top: 24px; }
+  .ethics p { margin-top: 14px; }
+  .ethics a { color: #b9788d; }
+  .ethics a:hover { color: var(--dark-green); }
+  .ethics .spotlight { background: var(--white); padding: 28px 30px; border-radius: 20px; border-left: 6px solid var(--pastel-pink); box-shadow: 0 12px 35px rgba(80, 70, 70, 0.06); margin-top: 24px; }
+  .ethics .spotlight h4 { margin-top: 0; }
+  .ethics .references ul { list-style: none; }
+  .ethics .references li { margin-top: 12px; overflow-wrap: anywhere; }
+</style>
+
   <div class="section-number">AI Ethics</div>
 
   <h2>
@@ -171,19 +186,52 @@
     their societal implications.
   </h2>
 
-  <p class="evidence">AI can cause significant harm even when it is working as intended. In class, we explored three cases demonstrating how AI can affect fairness, trust, and how technology can be misused. The first case focused on fairness through a resume-screening tool. The tool was trained on biased historical data, which allegedly resulted in job opportunities being skewed away from people of certain races, older applicants, and people with disabilities. Even though the system did not directly ask applicants about these characteristics, it could make assumptions based on proxy variables, such as gaps in employment history. This is known as algorithmic bias, which can create a disparate impact when an AI system disproportionately disadvantages a protected group.
-One example outside of class is facial recognition technology. The National Institute of Standards and Technology (NIST) evaluated facial recognition algorithms and found that their accuracy can vary depending on a person's race, sex, and age. Some algorithms produce higher false-positive rates for certain demographic groups, meaning they are more likely to misidentify someone. This is concerning when facial recognition is used in security, law enforcement, or identity verification because an inaccurate identification could have serious consequences for an individual. Developers should test their systems across different demographic groups before release and continue auditing performance after deployment.
-The second case we explored in class focused on trust through an AI symptom checker. We learned about calibrated trust, which is the practice of matching a user's confidence in an AI system to its actual competence, limitations, and risk level. We also discussed context drift, which occurs when information from earlier in a conversation becomes less influential as newer messages are added. This can make a chatbot's responses less reliable over a longer conversation. Our lab also compared ChatGPT and Claude's responses across different medical scenarios. Both systems handled the serious breathing emergency by recommending immediate medical attention, while providing less urgent advice for a mild headache. However, this does not mean that AI has completely solved the problem of calibrated trust. We cannot assume that an AI system will always provide accurate advice, especially in high-stakes situations.
-An additional concept I researched was automation bias, which occurs when people rely too heavily on automated systems and accept their recommendations without questioning them. One real-world application is healthcare, where doctors may use AI-powered clinical decision-support systems to help identify illnesses or recommend treatments. Although these tools can make medical decisions more efficient, doctors may become overly dependent on their recommendations and overlook errors they would otherwise catch.
-A systematic review published in 2012 examined automation bias in clinical decision-support systems and found that overreliance on automated recommendations can introduce new errors. This demonstrates that even when AI is intended to assist professionals, it can negatively affect their judgment if they stop independently evaluating its recommendations. I think this matters because human oversight should mean more than having a person present to approve an AI recommendation. People must actively question and evaluate the information rather than accept it automatically.
-The third case focused on AI misuse, specifically dual-use technology. This refers to technology that can be developed for beneficial purposes but can also be used harmfully. In class, we explored voice-cloning technology, which can be used for legitimate purposes such as creating audiobooks or helping people who have lost their ability to speak. However, scammers can also use it to impersonate someone's family member and convince vulnerable individuals, particularly grandparents, to send them money. One possible defense against these scams is a family safe word, which is a private code that family members can use to verify someone's identity. This targets verification rather than voice recognition because a cloned voice may sound identical to the real person, but the scammer may not know the private code.
-I researched the Federal Trade Commission's (FTC) discussion of voice-cloning scams. The FTC explains that scammers can create a convincing voice clone from a short audio recording, which they may obtain from publicly available online content. It also warns that these scams are not limited to impersonating family members. Scammers can clone the voices of company executives to trick employees into transferring money or paying fake invoices. This shows how the same technology can support accessibility and communication while also creating opportunities for fraud. It also raises the issue of informed consent. Before someone's voice is cloned, they should understand how their voice will be used and give permission for it to be replicated. A person's voice is part of their identity, and using it without their knowledge or permission can create serious privacy and security concerns.
-Another important issue I explored was accountability. In the Workday case, responsibility would not necessarily fall on just one party. Developers are responsible for testing their systems and addressing known biases, while employers are responsible for how they use AI recommendations in hiring decisions. Similarly, in voice-cloning scams, the scammer is primarily responsible for intentionally exploiting someone, but developers should also consider foreseeable misuse and implement safeguards to make these scams harder to carry out.
-The UNESCO Recommendation on the Ethics of Artificial Intelligence emphasizes that responsibility and accountability must remain attributable to people and organizations throughout an AI system's life cycle. It also explains that AI should not replace ultimate human responsibility. This helped me understand that saying an AI system is responsible for a harmful outcome is not enough. AI systems are created, developed, and deployed by people, meaning those involved must take responsibility for how their technology affects society.
-Overall, I learned that AI doesn't have to malfunction to cause harm. Sometimes harm comes from the data it learns from, how much people trust its recommendations, or how others choose to misuse it. 
-</p>
-</section>
+  <div class="ethics">
+    <div class="topic">
+      <h3>Fairness: Resume Screening and Algorithmic Bias</h3>
+      <p>The first case we explored focused on fairness through a resume-screening tool. The tool was trained on biased historical data, which allegedly resulted in job opportunities being skewed away from people of certain races, older applicants, and people with disabilities. Even though the system did not directly ask applicants about these characteristics, it could make assumptions based on proxy variables, such as gaps in employment history. This is known as algorithmic bias, which can create a disparate impact when an AI system disproportionately disadvantages a protected group.</p>
+      <p>One example I explored on my own is facial recognition technology. The National Institute of Standards and Technology (NIST) evaluated facial recognition algorithms and found that their accuracy can vary by race, sex, and age. Some algorithms produce higher false-positive rates for certain demographic groups, meaning they are more likely to misidentify someone (<a href="#nist">National Institute of Standards and Technology [NIST], 2019</a>). This is concerning when facial recognition is used in security, law enforcement, or identity verification because an inaccurate identification could have serious consequences for an individual.</p>
+    </div>
 
+    <div class="topic">
+      <h3>Trust: AI Symptom Checkers</h3>
+      <p>The second case we explored in class focused on trust through an AI symptom checker. We learned about calibrated trust, which is the practice of matching a user’s confidence in an AI system to its actual competence, limitations, and risk level. We also discussed context drift, which occurs when information from earlier in a conversation becomes less influential as newer messages are added. This can make a chatbot’s responses less reliable over a longer conversation.</p>
+      <p>Our lab also compared ChatGPT and Claude’s responses across different medical scenarios. Both systems handled the serious breathing emergency by recommending immediate medical attention, while providing less urgent advice for a mild headache. However, this does not mean that AI has completely solved the problem of calibrated trust. We cannot assume that an AI system will always provide accurate advice, especially in high-stakes situations.</p>
+      <div class="spotlight">
+      <h4>Automation Bias</h4>
+      <p>An additional concept I researched was automation bias, which occurs when people rely too heavily on automated systems and accept their recommendations without questioning them. One real-world application is healthcare, where doctors may use AI-powered clinical decision-support systems to help identify illnesses or recommend treatments. Although these tools can make medical decisions more efficient, doctors may become overly dependent on their recommendations and overlook errors they would otherwise catch.</p>
+      <p>This shows that even when AI is intended to assist professionals, it can undermine their judgment if they stop independently evaluating its recommendations. I think this matters because human oversight should mean more than having a person present to approve an AI recommendation. People must actively question and evaluate the information rather than accept it automatically.</p>
+      </div>
+    </div>
+
+    <div class="topic">
+      <h3>Misuse: Voice Cloning as Dual-Use Technology</h3>
+      <p>The third case focused on AI misuse, specifically dual-use technology. This refers to technology that can be developed for beneficial purposes but can also be used harmfully. In class, we explored voice-cloning technology, which can be used for legitimate purposes such as creating audiobooks or helping people who have lost their ability to speak. However, scammers can also use it to impersonate someone’s family member and convince vulnerable individuals, particularly grandparents, to send them money.</p>
+      <p>One possible defense against these scams is a family safe word, a private code family members can use to verify someone’s identity. This targets verification rather than voice recognition because a cloned voice may sound identical to the real person, but the scammer may not know the private code.</p>
+      <div class="spotlight">
+      <h4>FTC Warnings on Voice-Cloning Scams</h4>
+      <p>I researched the Federal Trade Commission’s (FTC) discussion of voice-cloning scams. The FTC explains that scammers can create a convincing voice clone from a short audio recording, which they may obtain from publicly available online content (<a href="#ftc-article">Federal Trade Commission [FTC], n.d.</a>). It also warns that these scams are not limited to impersonating family members. Scammers can clone the voices of company executives to trick employees into transferring money or paying fake invoices (<a href="#ftc-comment">FTC, 2024</a>). This shows how the same technology can support accessibility and communication while also creating opportunities for fraud.</p>
+      </div>
+      <p>It also raises the issue of informed consent. Before someone’s voice is cloned, they should understand how their voice will be used and give permission for it to be replicated. A person’s voice is part of their identity, and using it without their knowledge or permission can create serious privacy and security concerns.</p>
+    </div>
+
+    <div class="topic">
+      <h3>Accountability</h3>
+      <p>Another important issue I explored was accountability. In the Workday case, responsibility would not necessarily fall on just one party. Developers are responsible for testing their systems and addressing known biases, while employers are responsible for how they use AI recommendations in hiring decisions. Similarly, in voice-cloning scams, the scammer is primarily responsible for intentionally exploiting someone, but developers should also consider foreseeable misuse and implement safeguards to make these scams harder to carry out.</p>
+      <p>The UNESCO Recommendation on the Ethics of Artificial Intelligence emphasizes that responsibility and accountability must remain attributable to people and organizations throughout an AI system’s life cycle. It also explains that AI should not replace ultimate human responsibility (<a href="#unesco">UNESCO, n.d.</a>). This helped me understand that saying an AI system is responsible for a harmful outcome is not enough. AI systems are created, developed, and deployed by people, meaning those involved must take responsibility for how their technology affects society.</p>
+    </div>
+
+    <div class="topic references">
+      <h3>References</h3>
+      <ul>
+        <li id="ftc-article">Federal Trade Commission. (n.d.). <em>Scammers use fake emergencies to steal your money</em>. <a href="https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money">https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money</a></li>
+        <li id="ftc-comment">Federal Trade Commission. (2024, July 29). <em>Comment of the Federal Trade Commission: Implications of artificial intelligence technologies on protecting consumers from unwanted robocalls and robotexts</em>. <a href="https://www.ftc.gov/system/files/ftc_gov/pdf/FTC-Comment-VoiceCloning.pdf">https://www.ftc.gov/system/files/ftc_gov/pdf/FTC-Comment-VoiceCloning.pdf</a></li>
+        <li id="nist">National Institute of Standards and Technology. (2019, December 19). <em>NIST study evaluates effects of race, age, sex on face recognition software</em>. <a href="https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software">https://www.nist.gov/news-events/news/2019/12/nist-study-evaluates-effects-race-age-sex-face-recognition-software</a></li>
+        <li id="unesco">UNESCO. (n.d.). <em>Recommendation on the ethics of artificial intelligence</em>. <a href="https://www.unesco.org/en/artificial-intelligence/recommendation-ethics">https://www.unesco.org/en/artificial-intelligence/recommendation-ethics</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <!-- Outcome 3 -->
 <section id="outcome3" class="outcome-section">
