@@ -235,6 +235,20 @@
 
 <!-- Outcome 3 -->
 <section id="outcome3" class="outcome-section">
+<style>
+  .search { max-width: 900px; line-height: 1.7; }
+  .search .topic { margin-top: 35px; }
+  .search h3, .search h4 { font-family: "Playfair Display", serif; color: var(--dark-green); }
+  .search h3 { font-size: 1.6rem; }
+  .search h4 { font-size: 1.25rem; margin-top: 24px; }
+  .search p { margin-top: 14px; }
+  .search a { color: #b9788d; }
+  .search a:hover { color: var(--dark-green); }
+  .search .spotlight { background: var(--white); padding: 28px 30px; border-radius: 20px; border-left: 6px solid var(--pastel-green); box-shadow: 0 12px 35px rgba(80, 70, 70, 0.06); }
+  .search .references ul { list-style: none; }
+  .search .references li { margin-top: 12px; overflow-wrap: anywhere; }
+</style>
+
   <div class="section-number">AI Techniques</div>
 
   <h2>
@@ -242,16 +256,49 @@
     reasoning are used to model intelligent behavior.
   </h2>
 
-  <p class="evidence">In class, we learned that AI systems can solve problems by searching through possible actions and outcomes. We represent a problem as a search problem by identifying its state, initial state, available actions, transition model, goal test, and cost function. Together, these tell the system where it is, what it can do, and what it needs to do. 
-Breadth-First Search (BFS) explores level by level, checking all the closest options before moving farther away. This makes it good at finding the shortest path in terms of steps. However, it ignores the cost of individual actions, so it doesn't necessarily find the cheapest path.
-Depth-First Search (DFS) commits to one direction and follows it until it reaches a dead end or the goal, then backtracks and tries another direction. It can explore fewer states than BFS, but it guarantees neither the shortest nor the cheapest solution. The result depends heavily on which direction it tries first.
-A* Search uses a heuristic, an estimate of the remaining cost to the goal. It combines the cost already spent with the estimated remaining cost, so it prioritizes paths most likely to be efficient. The heuristic's accuracy matters. If it never overestimates the remaining cost, A* guarantees the cheapest path. If it overestimates, A* may miss a cheaper route.
-As the number of possible states and actions grows, algorithms must explore more possibilities. BFS becomes inefficient in large spaces because it checks every level, and DFS can waste time on an unhelpful path. A* reduces this by using a heuristic, but its performance still depends on the heuristic's quality and the problem size.
-Warehouse robotics: A 2024 study by Tong Li and Ziming Wang used A* to plan routes for multiple warehouse robots, minimizing distance and time while handling collisions and deadlocks. It shows that the best route for one robot may not be best for the whole system.
-Emergency evacuation: A 2025 study in Simulation Modeling Practice and Theory improved A* for flood evacuation by building water depth into the heuristic. It shows that the "optimal" path depends on the goal, such as safety rather than just speed.
-</p>
-</section>
+  <div class="search">
+    <div class="topic">
+      <h3>Representing Problems as Search</h3>
+      <p>I learned that AI systems can solve problems by searching through possible actions and outcomes. We represent a problem as a search problem by identifying its state, initial state, available actions, transition model, goal test, and cost function.</p>
+    </div>
 
+    <div class="topic">
+      <h3>Types of Search Algorithms</h3>
+      <h4>Breadth-First Search (BFS)</h4>
+      <p>Breadth-First Search explores level by level, checking all the closest options before moving farther away. This makes it good at finding the shortest path in terms of steps. However, it ignores the cost of individual actions, so it doesn’t necessarily find the cheapest path.</p>
+      <h4>Depth-First Search (DFS)</h4>
+      <p>Depth-First Search commits to one direction and follows it until it reaches a dead end or the goal, then backtracks and tries another direction. It can explore fewer states than BFS, but it guarantees neither the shortest nor the cheapest solution. The result depends heavily on which direction it tries first.</p>
+      <h4>A* Search</h4>
+      <p>A* Search uses a heuristic, an estimate of the remaining cost to the goal. It combines the cost already spent with the estimated remaining cost, so it prioritizes paths most likely to be efficient.</p>
+      <p>The heuristic’s accuracy matters. If it never overestimates the remaining cost, A* guarantees the cheapest path. If it overestimates, A* may miss a cheaper route.</p>
+    </div>
+
+    <div class="topic">
+      <h3>Scaling to Larger Problems</h3>
+      <p>As the number of possible states and actions grows, algorithms must explore more possibilities. BFS becomes inefficient in large spaces because it checks every level, and DFS can waste time on an unhelpful path. A* reduces this by using a heuristic, but its performance still depends on the heuristic’s quality and the problem size.</p>
+    </div>
+
+    <div class="topic spotlight">
+      <h3>Emergency Evacuation</h3>
+      <p>A 2025 study in <em>Simulation Modelling Practice and Theory</em> improved A* for flood evacuation by building water depth into the heuristic (<a href="#chebika">Chebika et al., 2025</a>). It shows that the “optimal” path depends on the goal, such as safety rather than just speed.</p>
+    </div>
+
+    <div class="topic spotlight">
+      <h3>Adversarial Search: From Minimax to AlphaGo</h3>
+      <p>In games, an AI must plan around an opponent who is trying to beat it. Minimax handles this by choosing the move with the best outcome, assuming the opponent also plays their best. Alpha-beta pruning speeds this up by skipping branches that can’t change the decision. IBM’s Deep Blue used this kind of search to defeat Garry Kasparov in 1997.</p>
+      <p>In 2016, AlphaGo defeated Lee Sedol at Go (<a href="#engelking">Engelking, 2016</a>), a game with far more possibilities, by combining a different method, Monte Carlo tree search, with neural networks (<a href="#hassabis">Hassabis, 2016</a>).</p>
+    </div>
+
+    <div class="topic references">
+      <h3>References</h3>
+      <ul>
+        <li id="chebika">Chebika, H., Shen, G., Han, H., &amp; Nouibat, B. (2025). Simulating optimal flood evacuation using heuristic algorithms and path-choice behaviors. <em>Simulation Modelling Practice and Theory, 144</em>, 103167. <a href="https://doi.org/10.1016/j.simpat.2025.103167">https://doi.org/10.1016/j.simpat.2025.103167</a></li>
+        <li id="engelking">Engelking, C. (2016). Go, go AlphaGo. <em>Discover Magazine</em>. <a href="https://www.discovermagazine.com/go-go-alphago-17920">https://www.discovermagazine.com/go-go-alphago-17920</a></li>
+        <li id="hassabis">Hassabis, D. (2016, January 27). <em>AlphaGo: Using machine learning to master the ancient game of Go</em>. Google. <a href="https://blog.google/technology/ai/alphago-machine-learning-game-go/">https://blog.google/technology/ai/alphago-machine-learning-game-go/</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
 <!-- Outcome 4 -->
 <section id="outcome4" class="outcome-section green-section">
