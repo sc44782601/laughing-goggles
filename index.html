@@ -333,11 +333,11 @@
 
     <div class="topic">
       <h3>Supervised Learning</h3>
-      <p>Supervised learning learns from examples with known correct answers, then predicts answers for new cases. Predicting a number, such as a song’s popularity, is <strong>regression</strong>. Predicting a category, such as skip or keep, is <strong>classification</strong>.</p>
-      <p><strong>Linear regression</strong> predicts a number using weights and a bias, chosen to minimize squared error. These can be found with a formula or with gradient descent, which adjusts them step by step to reduce the error.</p>
-      <p><strong>Decision trees</strong> ask a series of yes/no questions, choosing each split to make the resulting groups as pure as possible, for example by lowering Gini impurity.</p>
+      <p>Supervised learning learns from examples with known correct answers, then predicts answers for new cases. Predicting a number, such as a song’s popularity, is regression. Predicting a category, such as skip or keep, is classification.</p>
+      <p>Linear regression predicts a number using weights and a bias, chosen to minimize squared error. These can be found with a formula or with gradient descent, which adjusts them step by step to reduce the error.</p>
+      <p>Decision trees ask a series of yes/no questions, choosing each split to make the resulting groups as pure as possible, for example by lowering Gini impurity.</p>
       <h4>Overfitting</h4>
-      <p>A main risk is overfitting, where a model memorizes the training data and does poorly on new data. To check for it, we hold back some data as a <strong>test set</strong> that the model never trains on. A model that scores much higher on training data than on test data is likely overfitting. Limiting a decision tree’s depth or gathering more data can help.</p>
+      <p>A main risk is overfitting, where a model memorizes the training data and does poorly on new data. To check for it, we hold back some data as a test set that the model never trains on. A model that scores much higher on training data than on test data is likely overfitting. Limiting a decision tree’s depth or gathering more data can help.</p>
       <div class="spotlight">
         <h4>Gmail’s Spam Filter</h4>
         <p>Gmail uses machine learning powered by user feedback to catch spam (<a href="#kumaran">Kumaran, 2022</a>). It fits supervised learning because feedback such as “Report spam” can act as a label (spam or not spam), making this a classification problem.</p>
@@ -347,8 +347,8 @@
     <div class="topic">
       <h3>Unsupervised Learning</h3>
       <p>Unsupervised learning gets no labels and instead finds structure in the data, for example by grouping similar items.</p>
-      <p><strong>K-means</strong> starts by choosing K centroids, or center points. It assigns each point to the nearest centroid, moves each centroid to the mean of its points, and repeats until the assignments stop changing. Results depend on K and the starting centroids.</p>
-      <p><strong>Agglomerative clustering</strong> starts with each item on its own and repeatedly merges the closest groups, building a hierarchy.</p>
+      <p>K-means starts by choosing K centroids, or center points. It assigns each point to the nearest centroid, moves each centroid to the mean of its points, and repeats until the assignments stop changing. Results depend on K and the starting centroids.</p>
+      <p>Agglomerative clustering starts with each item on its own and repeatedly merges the closest groups, building a hierarchy.</p>
       <div class="spotlight">
         <h4>Google News Story Grouping</h4>
         <p>Google News puts related articles together in groupings it calls “clusters” (<a href="#cionca">Cionca, 2008</a>). Grouping similar articles without preset categories is a clustering task. The post doesn’t use the term “unsupervised” or describe the current system, so that classification is my interpretation.</p>
@@ -357,8 +357,8 @@
 
     <div class="topic">
       <h3>Reinforcement Learning</h3>
-      <p>In reinforcement learning, an agent takes actions, receives rewards or penalties, and improves its strategy, called a <strong>policy</strong>, through trial and error. The agent must balance <strong>exploration</strong> (trying new actions) with <strong>exploitation</strong> (using actions it already knows work well).</p>
-      <p><strong>Q-learning</strong> keeps an estimate of how good each action is in each state and updates it after every step:</p>
+      <p>In reinforcement learning, an agent takes actions, receives rewards or penalties, and improves its strategy, called a policy, through trial and error. The agent must balance exploration (trying new actions) with exploitation (using actions it already knows work well).</p>
+      <p>Q-learning keeps an estimate of how good each action is in each state and updates it after every step:</p>
       <p class="formula">Q(s,a) ← Q(s,a) + α[R + γ · max Q(s′,a′) − Q(s,a)]</p>
       <p>Here, <em>s</em> is the current state, <em>a</em> is the action taken, <em>R</em> is the reward, <em>s′</em> is the next state, and <em>a′</em> is a possible next action. The learning rate α controls how much each update changes the estimate, and the discount factor γ controls how much future rewards matter.</p>
       <div class="spotlight">
@@ -366,7 +366,6 @@
         <p>OpenAI trained ChatGPT using Reinforcement Learning from Human Feedback (RLHF). People ranked alternative responses, and those rankings were used to build reward models. Its training also included supervised fine-tuning, so it isn’t purely reinforcement learning (<a href="#openai">OpenAI, 2022</a>).</p>
       </div>
     </div>
-
 
     <div class="topic references">
       <h3>References</h3>
@@ -378,7 +377,6 @@
     </div>
   </div>
 </section>
-
 
 <!-- Outcome 5 -->
 <section id="outcome5" class="outcome-section">
@@ -408,14 +406,14 @@
       <h3>Traditional AI vs. Generative AI</h3>
       <p>Traditional AI is typically used to find solutions, group data, or predict a label or number. It uses techniques such as search, clustering, regression, decision trees, and neural networks.</p>
       <p>Generative AI produces new content, including text, images, audio, and code. Large language models (LLMs), which generate text, do this by repeatedly predicting a likely next piece of text.</p>
-      <p><strong>Multimodal AI</strong> can take in and generate combinations of different types of information, such as text, images, audio, and video.</p>
+      <p>Multimodal AI can take in and generate combinations of different types of information, such as text, images, audio, and video.</p>
     </div>
 
     <div class="topic">
       <h3>How Large Language Models Work</h3>
-      <p>LLMs break text into small units called <strong>tokens</strong>, which can be words or parts of words. During training, a model learns patterns from huge amounts of text by predicting the next token and adjusting itself when it’s wrong. The Transformer design uses <strong>attention</strong> to weigh which earlier tokens matter most (<a href="#vaswani">Vaswani et al., 2017</a>).</p>
+      <p>LLMs break text into small units called tokens, which can be words or parts of words. During training, a model learns patterns from huge amounts of text by predicting the next token and adjusting itself when it’s wrong. The Transformer design uses attention to weigh which earlier tokens matter most (<a href="#vaswani">Vaswani et al., 2017</a>).</p>
       <p>After this initial training, models are usually fine-tuned with example responses and human feedback to make them more helpful and safer. When you enter a prompt, the model builds its answer one token at a time.</p>
-      <p>Because LLMs generate likely text rather than checking facts, they can produce false information that sounds confident. This is called <strong>hallucination</strong>.</p>
+      <p>Because LLMs generate likely text rather than checking facts, they can produce false information that sounds confident. This is called hallucination.</p>
     </div>
 
     <div class="topic">
@@ -432,7 +430,7 @@
 
     <div class="topic">
       <h3>Context Windows and Long Conversations</h3>
-      <p>A <strong>context window</strong> is the amount of information a model can consider at one time. In long conversations, AI systems can summarize older messages, use <strong>retrieval-augmented generation (RAG)</strong> to pull in only relevant parts of documents, or call a tool to fetch fresh information.</p>
+      <p>A context window is the amount of information a model can consider at one time. In long conversations, AI systems can summarize older messages, use retrieval-augmented generation (RAG) to pull in only relevant parts of documents, or call a tool to fetch fresh information.</p>
     </div>
 
     <div class="topic">
